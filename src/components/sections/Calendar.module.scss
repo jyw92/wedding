@@ -1,0 +1,61 @@
+/* Calendar.module.scss */
+.wrap-calendar {
+  width: 80vw;
+  padding: 20px;
+  background-color: #f9f9f9; /* 배경색 살짝 깔아주면 모던함 */
+  border-radius: 12px;
+}
+
+/* 요일 헤더 (일~토) */
+.wrap-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr); /* 7등분 */
+  margin-bottom: 10px;
+
+  .weekday {
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: #888;
+  }
+}
+
+/* 날짜 영역 */
+.wrap-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr); /* 7등분 */
+  row-gap: 15px; /* 줄 간격 */
+}
+
+.day {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 40px; /* 터치 영역 확보 */
+  font-size: 15px;
+  cursor: default;
+
+  span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%; /* 동그라미 */
+    transition: all 0.2s ease;
+  }
+
+  /* 이번 달이 아닌 날짜 (흐리게) */
+  &.faded {
+    color: #ddd;
+  }
+
+  /* 결혼식 당일 (하이라이트) */
+  &.selected span {
+    background-color: var(--red, #ff5e5e); /* 모던한 코랄 레드 */
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(255, 94, 94, 0.3); /* 그림자로 뎁스감 추가 */
+    transform: scale(1.1); /* 살짝 키워서 강조 */
+  }
+}
